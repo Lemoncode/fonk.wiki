@@ -226,6 +226,14 @@ validator, you want to display for a given form field "Invalid credit card", and
 "Not a valid DUNS number", how can you achieve this?
 
 ```javascript
+const myFormValidationSchema = {
+  creditCard: [
+    { validator: Validators.regEx, customArgs: { regEx: '\d{3}-\d{3}-\d{3}-d{3}', errorMessage='Not a valid credit card' } }
+  ],
+  duns: [{ validator: Validators.regEX, customArgs: { regEx: '\d{2}-\d{3}-\d{4}'},errorMessage: "Not a valid duns number" }],
+};
+
+const myFormValidation = createFormValidation(myFormValidationSchema);
 ```
 
 
