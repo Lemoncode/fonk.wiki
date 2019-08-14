@@ -5,7 +5,7 @@ There are many great libraries to manage forms, e.g.:
   - Formik.
 
 There are form validation schemas available like:
-  - Yups.
+  - Yup.
   - Joi.
   - Redux form validators.
 
