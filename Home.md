@@ -3,4 +3,4 @@
 
 # Documentation
 
-[Draft form-validator proposal]()
+[Draft form-validator proposal](proposal)
