@@ -39,6 +39,29 @@ const myFormValidation = createFormValidation(myFormValidationSchema);
 > About validators you can combine both sync and async, the engine will be able to autodetect which approach
 > are you using.
 
+Definitions of a Validation Schema:
+
+```typescript
+export type ValidationResult = FieldValidationResult | Promise<FieldValidationResult>;
+
+interface FieldValidationFunction {
+  (value: any, vm: any, customParams: any): ValidationResult;
+}
+
+export type FieldValidation = (FieldValidationFunction | FielValidationFull);
+
+interface FieldValidationFull {
+  validator: FieldValidationFunction;
+  customArgs?: object;
+  errorMessage : (string | string[]),
+}
+
+export interface ValidationSchema {
+  global?: FormValidationFunction[];
+  fields?: { [key: string]: FieldValidation[] }
+}
+```
+
 ## Validate single field
 
 Proposal:
