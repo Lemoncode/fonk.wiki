@@ -103,7 +103,7 @@ myFormValidation.validateField("firstname", "John");
 Passing whole record (viewmodel)
 
 ```
-myFormValidation.validateField('888-333-222-111', vm);
+myFormValidation.validateField('creditCard', '888-333-222-111', vm);
 ```
 
 Example where passing a record (viewmodel) is mandatory: when you a given field validation is dependant on another viewModel field.
