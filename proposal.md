@@ -42,17 +42,17 @@ const myFormValidation = createFormValidation(myFormValidationSchema);
 Definitions of a Validation Schema:
 
 ```typescript
-export class FieldValidationResult {
+export class ValidationResult {
   key?: string;
   type: string;
   succeeded: boolean;
   errorMessage: string;
 }
 
-type ValidationResult = FieldValidationResult | Promise<FieldValidationResult>;
+type ValidationResultSyncAsync = ValidationResult | Promise<ValidationResult>;
 
 interface FieldValidationFunction {
-  (value: any, vm: any, customParams: any): ValidationResult;
+  (value: any, vm: any, customParams: any): ValidationResultSyncAsync;
 }
 
 interface FieldValidationFull {
@@ -65,8 +65,8 @@ export type FieldValidation = (FieldValidationFunction | FielValidationFull);
 
 export class RecordValidationResult {
   succeeded: boolean;
-  fieldErrors: { [key: string]: FieldValidationResult };
-  formGlobalErrors: Array<FieldValidationResult>;
+  fieldErrors: { [key: string]: ValidationResult };
+  formGlobalErrors: Array<ValidationResult>;
 }
 
 export interface ValidationSchema {
