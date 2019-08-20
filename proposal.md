@@ -53,7 +53,7 @@ export const setErrorMessage(errorMessage : (string | string[]));
 
 let errorMessage = 'my error message here';
 
-validateField(fieldId : string, value : any, viewModel? : any, errorMessage? : (string | string[])) : Promise<FieldValidationResult>
+validateField(fieldId : string, value : any, viewModel? : any) : Promise<FieldValidationResult>
 ```
 
 Samples:
