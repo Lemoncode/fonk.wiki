@@ -48,13 +48,13 @@ interface FieldValidationFunction {
   (value: any, vm: any, customParams: any): ValidationResult;
 }
 
-export type FieldValidation = (FieldValidationFunction | FielValidationFull);
-
 interface FieldValidationFull {
   validator: FieldValidationFunction;
   customArgs?: object;
   errorMessage : (string | string[]),
 }
+
+export type FieldValidation = (FieldValidationFunction | FielValidationFull);
 
 export interface ValidationSchema {
   global?: FormValidationFunction[];
