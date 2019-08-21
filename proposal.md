@@ -63,7 +63,7 @@ interface FieldValidationFull {
 
 export type FieldValidation = (FieldValidationFunction | FielValidationFull);
 
-export class RecordValidationResult {
+export interface RecordValidationResult {
   succeeded: boolean;
   fieldErrors: { [key: string]: ValidationResult };
   formGlobalErrors: Array<ValidationResult>;
