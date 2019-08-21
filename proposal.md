@@ -80,15 +80,6 @@ export interface ValidationSchema {
 Proposal:
 
 ```javascript
-// errorMessage can be a single string or an array of strings (multiple error messages)
-// we expose it here to allow users replace the error message
-// Usually we will encourage users to use TYPE instead of ErroMessage
-// but we got feedback from the prior library asking to update Error Message
-// to get more info about internazionalization there is section down below in this proposal
-export const setErrorMessage(errorMessage : (string | string[]));
-
-let errorMessage = 'my error message here';
-
 validateField(fieldId : string, value : any, viewModel? : any) : Promise<FieldValidationResult>
 ```
 
