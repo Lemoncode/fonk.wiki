@@ -80,7 +80,7 @@ export interface ValidationSchema {
 Proposal:
 
 ```javascript
-validateField(fieldId : string, value : any, viewModel? : any) : Promise<FieldValidationResult>
+validateField(fieldId : string, value : any, viewModel? : any) : Promise<ValidationResult>
 ```
 
 Samples:
